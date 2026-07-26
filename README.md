@@ -59,7 +59,7 @@ The backend is split into domain-based Django apps rather than one monolithic ap
 |-------------------|-------------------------------------------|
 | Language          | Python 3.11+                              |
 | Framework         | Django 5.x + Django REST Framework        |
-| Database          | PostgreSQL 15                             |
+| Database          | PostgreSQL 18                             |
 | Cache / Broker    | Redis                                     |
 | Auth              | JWT via `djangorestframework-simplejwt`   |
 | Async tasks       | Celery                                    |
