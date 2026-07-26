@@ -36,7 +36,7 @@ This repo is the backend only. Frontend (Next.js) lives in a separate repo: `che
                  ┌──────▼──────┐          ┌──────▼──────┐        ┌───────▼───────┐
                  │ PostgreSQL   │          │    Redis     │        │  External APIs │
                  │ (primary DB) │          │ (OTP cache,  │        │ DigiLocker,     │
-                 │              │          │  Celery       │        │ Aadhaar eKYC,   │
+                 │   Supabase   │          │  Celery       │        │ Aadhaar eKYC,   │
                  │              │          │  broker)      │        │ PAN, SMS gateway│
                  └──────────────┘          └──────────────┘        └────────────────┘
 ```
@@ -45,6 +45,7 @@ This repo is the backend only. Frontend (Next.js) lives in a separate repo: `che
 - **PostgreSQL** — primary datastore
 - **Redis** — OTP storage (with TTL expiry) + Celery message broker for async tasks (emails, notifications)
 - **JWT (SimpleJWT)** — stateless auth between frontend and backend
+(Completely optional not decide GCP OR Supabase)
 - **GCP Cloud Run + Cloud SQL** — production deployment target (see `docs/deployment.md` once added)
 
 The backend is split into domain-based Django apps rather than one monolithic app — this keeps each concern (auth, identity verification, education, employment, etc.) independently testable and easier for multiple people to work on in parallel.
