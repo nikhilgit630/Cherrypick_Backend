@@ -45,8 +45,9 @@ This repo is the backend only. Frontend (Next.js) lives in a separate repo: `che
 - **PostgreSQL** — primary datastore
 - **Redis** — OTP storage (with TTL expiry) + Celery message broker for async tasks (emails, notifications)
 - **JWT (SimpleJWT)** — stateless auth between frontend and backend
-(Completely optional not decide GCP OR Supabase)
+**(Completely optional not decide GCP OR Supabase)**
 - **GCP Cloud Run + Cloud SQL** — production deployment target (see `docs/deployment.md` once added)
+**Currently on local**
 
 The backend is split into domain-based Django apps rather than one monolithic app — this keeps each concern (auth, identity verification, education, employment, etc.) independently testable and easier for multiple people to work on in parallel.
 
@@ -64,7 +65,7 @@ The backend is split into domain-based Django apps rather than one monolithic ap
 | Async tasks       | Celery                                    |
 | File storage      | Local (dev) → Google Cloud Storage (prod) |
 | Identity verify   | DigiLocker OAuth, Aadhaar eKYC, PAN API   |
-| Deployment target | Google Cloud Run + Cloud SQL              |
+| Deployment target | Google Cloud Run + Cloud SQL  or Supabse   |
 
 ---
 
@@ -109,7 +110,7 @@ Install these before cloning:
 | Tool | Version | Notes |
 |------|---------|-------|
 | Python | 3.11 or 3.12 | Check "Add to PATH" during install on Windows |
-| PostgreSQL | 15.x | Remember the password you set for the `postgres` user |
+| PostgreSQL | 18.x | Remember the password you set for the `postgres` user |
 | Redis | latest | Required for OTP + Celery (can defer if only doing basic CRUD work) |
 | Git | latest | |
 | VS Code | latest | With the Python extension installed |
@@ -304,7 +305,7 @@ Use `psycopg2-binary` instead (already in `requirements/base.txt`). If it still 
 Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then retry.
 
 **`django.db.utils.OperationalError: could not connect to server`**
-PostgreSQL service isn't running, or credentials in `.env` don't match what you set during Postgres install. On Windows, check the "Services" app for `postgresql-x64-15` status.
+PostgreSQL service isn't running, or credentials in `.env` don't match what you set during Postgres install. On Windows, check the "Services" app for `postgresql-x64-18` status.
 
 **CORS errors when calling from the Next.js frontend**
 Confirm `CORS_ALLOWED_ORIGINS` in `.env` includes `http://localhost:3000` and that `corsheaders` middleware is active in `config/settings/base.py`.
